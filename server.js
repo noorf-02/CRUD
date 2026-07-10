@@ -8,6 +8,9 @@ app.use(express.json());
 const port = process.env.PORT;
 const connectDb = require('./DB-CONNECTION/dbConnection');
 connectDb();
+const Router = require('./View/user');
+
+app.use('/', Router);
 
 app.get('/', (req,res)=>{
     res.send('This is the landing page');
